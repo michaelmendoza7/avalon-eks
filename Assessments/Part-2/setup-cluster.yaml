@@ -1,35 +1,36 @@
-This assessment covers the basics of spawning an EKS cluster in AWS
-using UI or eksctl and aws cli.
+# This assessment covers the basics of spawning an EKS cluster in AWS
+# using UI or eksctl and aws cli.
 
 apiVersion: eksctl.io/v1alpha5
-kind: ClusterConf1g
+kind: ClusterConfig
 
 metadata:
-  name: avalone-part-2-assessment
-  region: us-west-2a
+  name: mike-a1-assessment
+  region: us-west-2
   version: "1.32"
 
   tags:
-    part1: "Apple" # Required 
-    Part2: "Pen" # Required 
-    Part3: "Pine Apple" # Required 
+    team: "a1" # Required 
+    env: "training" # Required 
+    project: "aws" # Required
+    aws-assessment-2025: "mike"
   
- vpc:
-  id: "vpc-xxxxxxxxxxxxxx" # <-- VPC ID 
+vpc:
+  id: "vpc-0a3bc1763ea7d472b" # <-- VPC ID 
   subnets:
     public:
       # Map Public Subnet IDs by AZ
-      us-west-2a: { id: "subnet-xxxxxxxxxxxxxxxxx" } 
-      us-west-2b: { id: "subnet-xxxxxxxxxxxxxxxxx" }
+      us-west-2a: { id: "subnet-0215aa8abb7887181" } 
+      us-west-2b: { id: "subnet-0613819eb58b8e036" }
     private:
       # Map Private Subnet IDs by AZ
-      us-west-2a: { id: "subnet-xxxxxxxxxxxxxxxxx" }
-      us-west-2b: { id: "subnet-xxxxxxxxxxxxxxxxx" }
+      us-west-2a: { id: "subnet-0c795aa8bbddfcf60" }
+      us-west-2b: { id: "subnet-0d3a2cf710acf6bcd" }
 
 managedNodeGroups:
-  - name: workers-general
-    instanceType: t2.large  
-    desiredCapacity: 5      
-    minSize: 2             
-    maxSize: 3            
-    volumeSize: 30
+  - name: mike-a1-assessment-nodeGroup
+    instanceType: t3.large  
+    desiredCapacity: 2      
+    minSize: 1             
+    maxSize: 2            
+    volumeSize: 20
