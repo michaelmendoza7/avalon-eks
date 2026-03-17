@@ -1,35 +1,36 @@
-This assessment covers the basics of spawning an EKS cluster in AWS
-using UI or eksctl and aws cli.
-
 apiVersion: eksctl.io/v1alpha5
-kind: ClusterConf1g
+kind: ClusterConfig
 
 metadata:
-  name: avalone-part-2-assessment
-  region: us-west-2a
+  name: cjose-a2-assessment
+  region: us-west-2
   version: "1.32"
 
   tags:
-    part1: "Apple" # Required 
-    Part2: "Pen" # Required 
-    Part3: "Pine Apple" # Required 
-  
- vpc:
-  id: "vpc-xxxxxxxxxxxxxx" # <-- VPC ID 
+    env: "training" # Required
+    team: "a2" # Required
+    project: "aws" # Required
+
+vpc:
+  id: "vpc-0c9c7d51167529190"
   subnets:
     public:
       # Map Public Subnet IDs by AZ
-      us-west-2a: { id: "subnet-xxxxxxxxxxxxxxxxx" } 
-      us-west-2b: { id: "subnet-xxxxxxxxxxxxxxxxx" }
+      us-west-2a: { id: "subnet-09fc8ba06fbb471ec" }
+      us-west-2b: { id: "subnet-0951119c234551252" }
     private:
       # Map Private Subnet IDs by AZ
-      us-west-2a: { id: "subnet-xxxxxxxxxxxxxxxxx" }
-      us-west-2b: { id: "subnet-xxxxxxxxxxxxxxxxx" }
+      us-west-2a: { id: "subnet-0bfbe4ceeb605ad40" }
+      us-west-2b: { id: "subnet-0186101e39f90c5a0" }
 
 managedNodeGroups:
-  - name: workers-general
-    instanceType: t2.large  
-    desiredCapacity: 5      
-    minSize: 2             
-    maxSize: 3            
-    volumeSize: 30
+  - name: cjose-a2-nodegroup
+    instanceType: t3.large
+    desiredCapacity: 2
+    minSize: 1
+    maxSize: 2
+    privateNetworking: true #added this to ensure private networking through NAT
+    volumeSize: 20
+    subnets:
+      - subnet-0bfbe4ceeb605ad40 #privatesubnets
+      - subnet-0186101e39f90c5a0 #privatesubnets
