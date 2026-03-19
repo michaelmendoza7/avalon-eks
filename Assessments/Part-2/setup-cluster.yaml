@@ -1,21 +1,17 @@
-This assessment covers the basics of spawning an EKS cluster in AWS
-using UI or eksctl and aws cli.
-
 apiVersion: eksctl.io/v1alpha5
-kind: ClusterConf1g
+kind: ClusterConfig
 
 metadata:
   name: josh-a2-assessment
   region: us-west-2
   version: "1.32"
-
   tags:
     aws-assessment-2025: "ja-ebay"
     env: "training"
     team: "a2"
     project: "aws" 
   
- vpc:
+vpc:
   id: "vpc-0775e95f814c6bb6b" # <-- VPC ID 
   subnets:
     public:
@@ -34,3 +30,7 @@ managedNodeGroups:
     minSize: 1             
     maxSize: 2            
     volumeSize: 20
+    privateNetworking: true
+    subnets:
+      - subnet-01adcb9a5cb68fe71
+      - subnet-0326dfd1562597abe
