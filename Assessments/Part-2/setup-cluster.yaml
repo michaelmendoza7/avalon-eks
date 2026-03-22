@@ -11,6 +11,7 @@ metadata:
     team: "a2" # Required
     env: "training" # Required
     project: "aws" # Required
+    aws-assessment-2025: "Leovileen"
 
 vpc:
   id: "vpc-086c5ef97bda7ce0f" # <-- VPC ID
