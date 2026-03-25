@@ -1,35 +1,39 @@
-This assessment covers the basics of spawning an EKS cluster in AWS
-using UI or eksctl and aws cli.
+#This assessment covers the basics of spawning an EKS cluster in AWS using UI or eksctl and aws cli.
 
 apiVersion: eksctl.io/v1alpha5
-kind: ClusterConf1g
+kind: ClusterConfig
 
 metadata:
-  name: avalone-part-2-assessment
-  region: us-west-2a
+  name: leovileen-a2-assessment
+  region: us-west-2
   version: "1.32"
-
   tags:
-    part1: "Apple" # Required 
-    Part2: "Pen" # Required 
-    Part3: "Pine Apple" # Required 
-  
- vpc:
-  id: "vpc-xxxxxxxxxxxxxx" # <-- VPC ID 
+    team: "a2" # Required
+    env: "training" # Required
+    project: "aws" # Required
+    aws-assessment-2025: "Leovileen"
+
+vpc:
+  id: "vpc-086c5ef97bda7ce0f" # <-- VPC ID
   subnets:
     public:
       # Map Public Subnet IDs by AZ
-      us-west-2a: { id: "subnet-xxxxxxxxxxxxxxxxx" } 
-      us-west-2b: { id: "subnet-xxxxxxxxxxxxxxxxx" }
+      us-west-2a: { id: "subnet-089cda752f31d431b" }
+      us-west-2b: { id: "subnet-0ae63171613b8a52a" }
     private:
       # Map Private Subnet IDs by AZ
-      us-west-2a: { id: "subnet-xxxxxxxxxxxxxxxxx" }
-      us-west-2b: { id: "subnet-xxxxxxxxxxxxxxxxx" }
+      us-west-2a: { id: "subnet-0071230b056d58135" }
+      us-west-2b: { id: "subnet-049112eb3c0913909" }
 
 managedNodeGroups:
-  - name: workers-general
-    instanceType: t2.large  
-    desiredCapacity: 5      
-    minSize: 2             
-    maxSize: 3            
-    volumeSize: 30
+  - name: leovileen-a2-nodegroup
+    instanceType: t3.large
+    desiredCapacity: 2
+    minSize: 1
+    maxSize: 2
+    volumeSize: 20
+    privateNetworking: true
+    subnets:
+      - subnet-0071230b056d58135
+      - subnet-049112eb3c0913909
+
